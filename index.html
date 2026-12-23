@@ -70,7 +70,7 @@ header,.foot,#pause{transition:opacity .5s,transform .8s var(--out)}
 #plain.stop i{animation-play-state:paused}
 
 /* ---- the rest of the page: calm, so prices and booking are easy to find ---- */
-html{scroll-behavior:smooth;scroll-padding-top:65px}
+html{scroll-padding-top:65px}html.glide{scroll-behavior:smooth}
 .wrap{max-width:1360px;margin:auto;padding:clamp(72px,10vw,150px) var(--gut)}
 .white{background:#fff;color:var(--navy)}.navy{background:var(--navy);color:#fff}
 h2{font:400 clamp(54px,10.2vw,158px)/.92 Ultra,Rockwell,serif;letter-spacing:-.025em;margin:0 0 .42em;text-wrap:balance}
@@ -175,9 +175,9 @@ address{font-style:normal;display:grid;gap:2px}address a{min-height:44px;display
 .m b{display:inline-block;font-weight:inherit;transform-origin:0 100%}
 .reel{display:inline-block;height:1.06em;overflow:hidden;overflow:clip;vertical-align:bottom}
 .reel>span{display:block;transform:translateY(-75%)}.reel i{display:block;font-style:normal;height:1.06em;line-height:1.06}
-.band{height:clamp(26px,3.6vw,52px);overflow:hidden;background:#fff}
-.band i{display:block;height:100%;width:calc(100% + 340px);background:repeating-linear-gradient(-45deg,var(--red) 0 30px,#fff 30px 60px,var(--navy) 60px 90px,#fff 90px 120px);animation:slide 5s linear infinite;will-change:transform}
-@keyframes slide{to{transform:translateX(-169.706px)}}
+.band{height:clamp(10px,.9vw,14px);overflow:hidden;background:#fff}
+.band i{display:block;height:100%;width:calc(100% + 340px);background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#fff 10px 20px,var(--navy) 20px 30px,#fff 30px 40px);animation:slide 2.6s linear infinite;will-change:transform}
+@keyframes slide{to{transform:translateX(-56.569px)}}
 .spin{animation:sp 2.6s linear infinite}.spin.big{animation-name:spb}@keyframes sp{to{transform:translateY(-48px)}}@keyframes spb{to{transform:translateY(-72px)}}
 .halt .band i,.halt .spin{animation-play-state:paused}
 .dark{opacity:0}.beam{opacity:.2}
@@ -187,14 +187,14 @@ address{font-style:normal;display:grid;gap:2px}address a{min-height:44px;display
 .move .big li::after,.move .names li::after,.move .names li:first-child::before{transform:scaleX(0);transition:transform .9s var(--out)}
 .move .shown::after,.move .shown:first-child::before{transform:none!important}
 .move .big .t,.move .big small{opacity:0;transition:opacity .5s .35s}.move .big .shown .t,.move .big .shown small{opacity:1}
-.move .reel>span{transform:none;transition:transform 1.5s .1s var(--soft)}.move .shown .reel>span{transform:translateY(-75%)}
+.move .reel{opacity:0}.move .shown .reel{opacity:1;transition:opacity .12s}.move .reel>span{transform:none;transition:transform 1.5s .1s var(--soft)}.move .shown .reel>span{transform:translateY(-75%)}
 .move .list li,.move .know p,.move tbody tr,.move address a{opacity:0;transform:translateY(26px);transition:opacity .4s calc(var(--n)*.06s),transform .9s calc(var(--n)*.06s) var(--soft)}
 .move .shown li,.move .shown p,.move tbody.shown tr,.move .shown a{opacity:1;transform:none}
 .move figure[data-in]{opacity:0;transform:translateY(60px) rotate(1.2deg);transition:opacity .4s calc(var(--n,0)*.1s),transform 1.1s calc(var(--n,0)*.1s) var(--soft)}.move figure.shown{opacity:1;transform:none}
 .move .names .shown i{animation:late .5s .35s both}@keyframes late{from{opacity:0}}
 .move .names [data-in]:not(.shown) i{opacity:0}
 .move .lead .w{opacity:.2;transition:opacity .25s}.move .lead .w.lit{opacity:1}
-/* the shop builds itself; "now" shows it finished, with no build */
+/* the shop builds itself; "now" switches the movement off, once it's done or to start over */
 .move .now :is(.house,.bush,.flag,.gold,.awn,.dark,.beam){transition:none!important}.move .now :is(.seat,.lamp,.sign){animation:none!important}
 .move .house{transform:translateY(625px);transition:transform .95s cubic-bezier(.2,.9,.25,1)}.move .seen .house{transform:none}
 .move .bush{transform:scale(0);transition:transform .9s calc(.75s + var(--b)*.07s) var(--spring)}.move .seen .bush{transform:none}
@@ -215,7 +215,7 @@ address{font-style:normal;display:grid;gap:2px}address a{min-height:44px;display
 .names{--nf:clamp(58px,12.4vw,190px)}@media(max-width:700px){.names{--nf:clamp(56px,18.5vw,120px)}}
 .names .m{padding:4px calc(var(--nf)*.12) calc(var(--nf)*.32) 4px;margin:-4px calc(var(--nf)*-.12) calc(var(--nf)*-.32) -4px}
 .names a{padding-bottom:calc(var(--nf)*.2)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html:not(.play) :is(.spin,.band i){animation:none}}
+@media(prefers-reduced-motion:reduce){html.glide{scroll-behavior:auto}html:not(.play) :is(.spin,.band i){animation:none}}
 </style>
 <script>{const c=document.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)c.add('move');/* if setup never finishes, show the plain page */setTimeout(()=>{if(!window.pageReady)c.remove('js','move')},4000)}</script>
 </head>
@@ -239,6 +239,7 @@ address{font-style:normal;display:grid;gap:2px}address a{min-height:44px;display
   <button id="pause" aria-pressed="false" aria-label="Pause the barber pole"><svg class="s" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="p" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><span>Play</span></button>
 </section>
 
+<div class="band" aria-hidden="true"><i></i></div>
 <section id="prices" class="white">
  <div class="wrap">
   <h2 data-in><span class="m"><b style="--i:0">Prices</b></span></h2>
@@ -440,7 +441,7 @@ function hold(){
 hold();addEventListener('resize',hold);
 let gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});
 let U={},geo,spin=.12,vel=0,last=0,on=true,seen=true,start=0,lastY=scrollY;
-if(gl){
+function wire(){
  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
  const pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
@@ -449,6 +450,7 @@ void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position
  gl.linkProgram(pr);
  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);for(const n of ['C','S','A','R','L','T','O','M','P','Q'])U[n]=gl.getUniformLocation(pr,n)}else gl=null;
 }
+if(gl){wire();cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{wire();if(geo)place()})}
 const name=$('h1');
 let sharp=1,slow=0,count=0; // drops the pole's sharpness a step if a device can't keep up
 const PITCH=-.36,glass=y=>y/(Math.cos(PITCH)-y*Math.sin(PITCH)/9)-2.05;
@@ -541,22 +543,31 @@ const bar=$('.bar');new IntersectionObserver(e=>{const show=!e[e.length-1].isInt
 const all=q=>[...document.querySelectorAll(q)];
 for(const q of ['.list','.know','tbody','address','.rev'])all(q).forEach(b=>[...b.querySelectorAll('li,p,tr,a,figure:not(.lead)')].forEach((e,n)=>e.style.setProperty('--n',n)));
 // each piece moves once, when it comes into view
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('shown');io.unobserve(e.target);if(e.target.matches('.score'))tally(e.target.querySelector('strong'))}}),{rootMargin:'0px 0px -12% 0px',threshold:.05});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('shown');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px',threshold:.05});
 all('[data-in]').forEach(e=>io.observe(e));
-// the shop builds itself on a calm scroll. On a refresh, a jump or a fast flick it is already standing, so nobody sees it half built
-const st=$('.street');let built=false,moved=false,sy=scrollY,sat=performance.now(),rate=0,idle;
-for(const n of ['wheel','touchstart','pointerdown','keydown'])addEventListener(n,()=>{moved=true},{passive:true,once:true});
+// the shop builds itself whenever it is really on screen, at any scroll speed. If it leaves the screen before it is finished, it starts over next time
+const st=$('.street'),drawing=()=>[...st.querySelectorAll('.shop')].findIndex(e=>e.getClientRects().length);
+let drawn=false,began=0,built=false,which=0,idle; // drawn: the page has been painted once, so the build has a starting point to move from
+function finish(){built=true;st.classList.add('seen','now')}
 function shop(rest){
- if(built)return;const r=st.getBoundingClientRect(),H=innerHeight;if(r.top>H*1.3)return;
- const quick=!moved||rate>1.6||r.bottom<H*.35;
- if(!quick&&r.top>H*.7&&!(rest===true&&r.top<H-40))return;
- built=true;st.classList.add('seen');
- if(quick)st.classList.add('now');else setTimeout(()=>st.classList.add('now'),5000);
+ if(!drawn||built||document.hidden)return;
+ const r=st.getBoundingClientRect(),H=innerHeight,t=performance.now();
+ if(began){
+  if(drawing()!==which||t-began>4600)finish();
+  else if((r.bottom<0||r.top>H)&&t-began<2300){began=0;st.classList.add('now');st.classList.remove('seen');void st.offsetWidth;st.classList.remove('now')}
+  return;
+ }
+ const near=rest===true?40:H*.3;
+ if(r.top<H-near&&r.bottom>near){began=t;which=drawing();st.classList.add('seen');setTimeout(()=>shop(),4700)}
 }
-addEventListener('scroll',()=>{const t=performance.now(),d=t-sat;if(d>4){rate=d>250?Math.abs(scrollY-sy)/100:Math.abs(scrollY-sy)/d;sy=scrollY;sat=t}shop();clearTimeout(idle);idle=setTimeout(()=>{rate=0;shop(true)},180)},{passive:true});
-addEventListener('resize',()=>shop());shop();
+addEventListener('scroll',()=>{shop();clearTimeout(idle);idle=setTimeout(()=>shop(true),150)},{passive:true});
+addEventListener('resize',()=>shop());document.addEventListener('visibilitychange',()=>shop(true));requestAnimationFrame(()=>requestAnimationFrame(()=>{drawn=true;shop(true)}));
 const moving=()=>root.classList.contains('move');
-function tally(el){if(!moving())return;const t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1300));el.textContent=(4.8*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})(t0)}
+// smooth scrolling is only for menu taps, so a refresh lands where you were instead of gliding down from the top
+addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))root.classList.add('glide')},true);
+const score=$('.score strong');if(moving())score.textContent='0.0';
+new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting&&!document.hidden){o.disconnect();tally(score)}}).observe(score);
+function tally(el){if(!moving()){el.textContent='4.8';return}const t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1300));el.textContent=(4.8*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})(t0)}
 // the big review lights up word by word as you scroll it
 const quote=$('.lead blockquote');quote.innerHTML=quote.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
 const words=all('.lead .w'),people=all('.names li'),touch=matchMedia('(hover:none)').matches,bands=all('.band i');
