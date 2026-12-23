@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main Street Barber concept</title>
+<meta name="description" content="Haircuts, skin fades, beard trims and shaves at 2215 W Main St in Richmond's Fan. See prices and book online.">
+<meta name="theme-color" content="#c1121c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 12L32 0v9L0 21z' fill='%23c1121c'/%3E%3Cpath d='M0 28L32 16v9L12 32H0z' fill='%2315157a'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Concept website for Main Street Barber, a barbershop on West Main Street in Richmond's Fan. A full red opening screen with huge painted-sign lettering and a large turning barber pole, followed by the price list, the five barbers, Google reviews, a drawing of the storefront, hours and booking links.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Ultra;src:url(fonts/ultra.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--red:#c1121c;--white:#fff;--navy:#15157a;--out:cubic-bezier(.16,1,.3,1);--gut:clamp(18px,3vw,48px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--white);font:500 17px/1.45 Hanken,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:4px}
+
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:0 var(--gut);--f:min(17.4vw,27.5svh)}
+#pole{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:20px;font-size:16px;font-weight:600}
+header>*{white-space:nowrap}header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+h1{transform-origin:0 0;margin:auto 0;font:400 var(--f)/.88 Ultra,Rockwell,serif;letter-spacing:-.025em;margin-left:-.02em}
+h1 span{display:block;overflow:hidden;width:max-content;padding:.05em .06em .09em .08em;margin:0 0 -.14em -.08em}
+h1 b{display:block;font-weight:400;text-shadow:-0.0055em 0.0055em 0 #7d0810,-0.0110em 0.0110em 0 #7d0810,-0.0165em 0.0165em 0 #7d0810,-0.0220em 0.0220em 0 #7d0810,-0.0275em 0.0275em 0 #7d0810,-0.0330em 0.0330em 0 #7d0810,-0.0385em 0.0385em 0 #7d0810,-0.0440em 0.0440em 0 #7d0810,-0.0495em 0.0495em 0 #7d0810,-0.0550em 0.0550em 0 #7d0810}
+.foot{position:relative;z-index:3;display:flex;align-items:center;gap:20px 40px;padding:0 0 clamp(24px,4svh,44px)}
+.foot p{margin:0;font-size:clamp(18px,1.45vw,22px);line-height:1.35;max-width:25em;text-wrap:balance}
+.go{display:flex;align-items:center;gap:26px;flex:none}
+.btn{background:#fff;color:var(--navy);font-weight:750;font-size:19px;text-decoration:none;min-height:60px;padding:0 30px;display:inline-flex;align-items:center;border-radius:6px;transition:transform .16s var(--out),background .16s,color .16s}
+.btn:active{transform:scale(.97)}
+.call{font-weight:650;font-size:18px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-thickness:2px}
+#pause{position:absolute;z-index:3;right:var(--gut);top:76px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;padding:0;cursor:pointer;display:grid;place-items:center}
+#pause svg{width:16px;height:16px;fill:currentColor}
+#pause .p{display:none}#pause[aria-pressed=true] .p{display:block}#pause[aria-pressed=true] .s{display:none}
+.gap{display:none}
+.note{background:#fff;color:var(--navy);text-align:center;font-size:14px;font-weight:600;padding:14px var(--gut);margin:0}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--navy);color:#fff}header a:hover{text-decoration:underline;text-underline-offset:5px}#pause:hover{background:#fff;color:var(--navy)}}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .hero{--f:min(21.4vw,19svh)}
+ header{min-height:58px;font-size:15px}
+ h1{margin:4px 0 0 -.02em}
+ .gap{display:block;flex:1;min-height:270px}
+ .foot{position:absolute;left:var(--gut);bottom:max(24px,3.4svh);padding:0;flex-direction:column-reverse;align-items:flex-start;gap:18px;width:min(46vw,300px)}
+ .foot p{font-size:clamp(17px,4.6vw,24px);line-height:1.3;text-wrap:pretty}
+ .go{flex-direction:column;align-items:flex-start;gap:8px}
+ .btn{padding:0 22px;font-size:18px;min-height:58px;white-space:nowrap}
+ #pause{top:62px;right:var(--gut)}
+}
+@media(max-width:760px) and (max-height:640px){.foot p{display:none}}
+header,.foot,#pause{transition:opacity .5s,transform .8s var(--out)}
+.js header,.js #pause{opacity:0}.js .foot{opacity:0;transform:translateY(16px)}
+.js .hero:not(.set) h1{opacity:0}
+.js.in header,.js.in .foot,.js.in #pause{opacity:1;transform:none}
+.js.play header,.js.play #pause{transition-delay:1.25s}.js.play .foot{transition-delay:1.35s}
+@media(prefers-reduced-motion:reduce){html:not(.play) *{transition:none!important}}
+.reset *{transition:none!important}
+#pause span{display:none}
+#pause.big{width:auto;padding:0 18px 0 14px;border-radius:22px;grid-auto-flow:column;gap:8px;font:650 16px Hanken,sans-serif}
+#pause.big span{display:inline}
+/* plain version of the pole for browsers that can't draw the real one */
+#plain{position:absolute;z-index:2;overflow:hidden;border-radius:999px 999px 0 0;transform-origin:50% 0;pointer-events:none;box-shadow:-18px 20px 40px rgba(50,0,0,.5)}
+#plain i{position:absolute;inset:-60% 0 -10%;background:repeating-linear-gradient(-32deg,#fff 0 44px,#cf0f1b 44px 88px,#fff 88px 132px,var(--navy) 132px 176px);animation:turn 5s linear infinite}
+#plain::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,0,10,.75),transparent 18%,rgba(255,255,255,.55) 24% 30%,transparent 36% 62%,rgba(20,0,10,.75))}
+@keyframes turn{to{transform:translateY(207.5px)}}
+#plain.stop i{animation-play-state:paused}
+
+/* ---- the rest of the page: calm, so prices and booking are easy to find ---- */
+html{scroll-behavior:smooth;scroll-padding-top:65px}
+.wrap{max-width:1360px;margin:auto;padding:clamp(72px,10vw,150px) var(--gut)}
+.white{background:#fff;color:var(--navy)}.navy{background:var(--navy);color:#fff}
+h2{font:400 clamp(54px,10.2vw,158px)/.92 Ultra,Rockwell,serif;letter-spacing:-.025em;margin:0 0 .42em;text-wrap:balance}
+.white h2{color:var(--red)}.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ul{list-style:none;margin:0;padding:0}
+#prices a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;color:inherit;text-decoration:none}
+#prices .c{font-family:Ultra,serif;color:var(--red);text-align:right;font-variant-numeric:tabular-nums}
+#prices .t{color:#5a5a93;font-weight:550}
+#prices small{display:block;font:500 16px/1.4 Hanken,sans-serif;color:#5a5a93;letter-spacing:0}
+.big{border-top:6px solid var(--navy)}
+.big li{position:relative}
+.big a{padding:clamp(16px,2vw,28px) 0;gap:0 clamp(16px,4vw,70px)}
+.big .n{font:400 clamp(27px,4.6vw,68px)/1.02 Ultra,serif;letter-spacing:-.02em}
+.big .n small{margin-top:8px}
+.big .c{font-size:clamp(34px,5.6vw,84px);line-height:1;min-width:2.1em}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px clamp(32px,5vw,80px);margin-top:clamp(56px,7vw,96px)}
+h3{font:750 22px/1.2 Hanken,sans-serif;margin:0 0 10px}
+.list li{border-top:1px solid #c9c9de}
+.list a{padding:15px 0;gap:0 16px;font-size:18px;font-weight:600;line-height:1.3}
+.list .t{font-size:16px}#prices .list .c{font:800 20px/1.2 Hanken,sans-serif;min-width:2.1em}
+.know{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(32px,5vw,80px);margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:6px solid var(--navy)}
+.know p{margin:0;max-width:34em;text-wrap:pretty}.know b{font-weight:750}
+.names li{position:relative;border-bottom:0}
+.names li::after,.names li:first-child::before,.big li::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:currentColor;transform-origin:0 50%}
+.names li:first-child::before{inset:0 0 auto}
+.names a{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:center;gap:24px;text-decoration:none;padding:clamp(6px,.8vw,14px) 0 clamp(10px,1.6vw,24px)}
+.names a::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gut)*-1);background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--out)}
+.names .m{flex:none}.names b{display:block;font:400 clamp(58px,12.4vw,190px)/1 Ultra,serif;letter-spacing:-.03em}
+.names .m{transition:transform .5s var(--out)}
+.names i{font-style:normal;font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.25;text-align:right;text-wrap:balance}
+.names em{font-style:normal}.names .on a::before{transform:none}.names .on .m{transform:translateX(clamp(6px,1.6vw,26px))}
+.rev{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,90px) clamp(24px,3vw,48px)}
+.score{grid-column:1/5}.score strong{display:block;font:400 clamp(110px,15.5vw,236px)/.8 Ultra,serif;letter-spacing:-.05em;color:var(--red);margin:0 0 .16em -.03em}
+.score p{margin:0;font-size:20px;font-weight:600;max-width:14em}
+figure{margin:0;grid-column:span 4;border-top:2px solid var(--navy);padding-top:20px}
+figure.lead{grid-column:6/13;border:0;padding:0;align-self:center}
+blockquote{margin:0;font-size:18px;line-height:1.5;text-wrap:pretty}
+.lead blockquote{font-size:clamp(24px,2.75vw,40px);line-height:1.24;font-weight:650;letter-spacing:-.012em}
+figcaption{margin-top:16px;font-weight:750}
+.street{background:var(--red);padding:clamp(56px,8vw,120px) 0 0;overflow:hidden;line-height:0}
+.shop{display:block;width:min(1200px,94%);margin:auto;height:auto;overflow:visible}
+.visit{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.1fr) auto;gap:48px clamp(32px,6vw,100px);align-items:start}
+.lede{font-size:clamp(20px,1.7vw,25px);line-height:1.4;margin:0 0 28px;text-wrap:pretty}
+#visit .go{flex-wrap:wrap}
+.btn.red{background:var(--red);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:19px}caption{text-align:left;font-weight:750;font-size:22px;padding-bottom:10px}
+th,td{padding:14px 0;border-top:1px solid #6f6fb4;font-weight:550;text-align:left}td{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+tr.now th::after{content:"Today";margin-left:12px;background:#fff;color:var(--navy);font-size:14px;font-weight:750;padding:3px 9px;border-radius:4px}
+address{font-style:normal;display:grid;gap:2px}address a{min-height:44px;display:flex;align-items:center;text-underline-offset:5px;font-weight:600;overflow-wrap:anywhere}
+.fine{margin:clamp(56px,7vw,90px) 0 0;font-size:15px;color:#c3c3e6}
+.bar{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;gap:32px;padding:10px var(--gut);background:var(--red);color:#fff;transform:translateY(-101%);visibility:hidden;transition:transform .35s var(--out),visibility .35s}
+.bar.on{transform:none;visibility:visible}
+.bar a{text-decoration:none}.bar .home{font:400 23px/1 Ultra,serif;letter-spacing:-.01em;white-space:nowrap}
+.links{display:flex;gap:28px;margin-left:auto;font-weight:650}.links a,.home,.tel{min-height:44px;display:inline-flex;align-items:center}
+.bar .btn{min-height:46px;font-size:17px;padding:0 22px}.tel{display:none!important}
+.note{display:none}
+@media(hover:hover) and (pointer:fine){
+ #prices li a:hover .n{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+ .links a:hover,address a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+ .btn.red:hover{background:#fff;color:var(--navy)}
+}
+/* ---- sizes: small laptop, tablet, phone ---- */
+.shop.tall{display:none}
+@media(max-width:1080px){
+ .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div:last-child{grid-column:1/-1}
+ .cols>div:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,80px)}
+ .know{gap:24px 32px}
+ .visit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+ address{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 36px}
+}
+@media(max-width:700px){
+ html{scroll-padding-top:0}
+ h2{font-size:clamp(44px,15.2vw,108px)}#barbers h2{line-height:1.08}
+ .cols,.know,.visit{grid-template-columns:minmax(0,1fr)}.cols>div:last-child ul{display:block}
+ .know{gap:18px}.rev{grid-template-columns:minmax(0,1fr);gap:44px}.score,figure,figure.lead{grid-column:1}
+ #prices .big a{grid-template-columns:minmax(0,1fr) auto}#prices .big .n{grid-column:1;grid-row:1;font-size:clamp(25px,7.6vw,46px)}#prices .big .t{grid-column:1;grid-row:2;font-size:16px;margin-top:6px}#prices .big .c{grid-column:2;grid-row:1;font-size:clamp(34px,9.6vw,56px)}
+ .names b{font-size:clamp(56px,18.5vw,120px)}.names i{max-width:5.6em;font-size:17px}.names em{display:none}
+ .shop.wide{display:none}.shop.tall{display:block;width:calc(100% - 28px);max-width:560px}
+ .street{padding-top:56px}
+ address{display:grid;gap:2px}
+ #visit .wrap{padding-bottom:120px}
+}
+/* phones, and tablets held upright: booking bar at the bottom by the thumb */
+@media(max-width:700px){
+ .bar{inset:auto 0 0;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(101%)}
+ .bar .home,.links{display:none}
+ .bar .btn{flex:1;justify-content:center;min-height:52px;font-size:18px}
+ .bar .tel{display:inline-flex!important;justify-content:center;min-height:52px;padding:0 24px;border:2px solid #fff;border-radius:6px;font-weight:700;font-size:18px}
+}
+@media(max-width:900px){.links{gap:20px}.bar{gap:20px}}
+/* phone on its side */
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+ .hero{--f:min(14vw,23svh)}header{min-height:44px}.foot{gap:12px 28px;padding-bottom:14px}.foot p{display:none}.btn{min-height:48px;padding:0 22px;font-size:17px}#pause{top:54px}
+ .bar{padding-block:6px}.wrap{padding-block:64px}
+}
+/* very big screens */
+@media(min-width:1900px){.wrap{max-width:none;padding-inline:clamp(100px,8vw,260px)}.names a::before{inset-inline:-260px}.street{padding-top:90px}.shop.wide{width:min(1560px,66vw)}body{font-size:20px}.list a,blockquote,table{font-size:22px}h3{font-size:26px}#prices small,#prices .list .t{font-size:18px}#prices .list .c{font-size:24px}.btn{font-size:22px}.lead blockquote{font-size:46px}.lede{font-size:28px}header,.bar{font-size:18px}}
+/* ---- motion: everything lands with the same weight as the pole ---- */
+:root{--spring:cubic-bezier(.3,1.5,.5,1);--soft:cubic-bezier(.3,1.25,.5,1)}
+@supports(transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.063,0.22,0.428,0.648,0.851,1.016,1.135,1.206,1.233,1.225,1.192,1.145,1.094,1.045,1.004,0.974,0.955,0.946,0.946,0.953,0.963,0.975,0.987,0.997,1.005,1.01,1.012,1.013,1.011,1.009,1.006,1.004,1.001,0.999,0.998,0.997,0.997,0.997,0.998,1);--soft:linear(0,0.04,0.139,0.271,0.417,0.561,0.693,0.807,0.9,0.971,1.023,1.056,1.076,1.083,1.082,1.075,1.065,1.053,1.041,1.029,1.019,1.011,1.004,0.999,0.996,0.994,0.993,0.993,0.993,0.994,0.995,0.996,0.997,0.998,0.999,0.999,1,1,1,1.001,1)}}
+.m{display:inline-block;overflow:hidden;overflow:clip;padding:.08em .16em .38em .05em;margin:-.08em -.16em -.38em -.05em;vertical-align:top}
+.m b{display:inline-block;font-weight:inherit;transform-origin:0 100%}
+.reel{display:inline-block;height:1.06em;overflow:hidden;overflow:clip;vertical-align:bottom}
+.reel>span{display:block;transform:translateY(-75%)}.reel i{display:block;font-style:normal;height:1.06em;line-height:1.06}
+.band{height:clamp(26px,3.6vw,52px);overflow:hidden;background:#fff}
+.band i{display:block;height:100%;width:calc(100% + 340px);background:repeating-linear-gradient(-45deg,var(--red) 0 30px,#fff 30px 60px,var(--navy) 60px 90px,#fff 90px 120px);animation:slide 5s linear infinite;will-change:transform}
+@keyframes slide{to{transform:translateX(-169.706px)}}
+.spin{animation:sp 2.6s linear infinite}.spin.big{animation-name:spb}@keyframes sp{to{transform:translateY(-48px)}}@keyframes spb{to{transform:translateY(-72px)}}
+.halt .band i,.halt .spin{animation-play-state:paused}
+.dark{opacity:0}.beam{opacity:.2}
+@media all{
+.move [data-in] .m b{transform:translateY(150%) rotate(5deg);transition:transform 1.1s calc(var(--i,0)*.09s) var(--spring)}
+.move .shown .m b{transform:none}
+.move .big li::after,.move .names li::after,.move .names li:first-child::before{transform:scaleX(0);transition:transform .9s var(--out)}
+.move .shown::after,.move .shown:first-child::before{transform:none!important}
+.move .big .t,.move .big small{opacity:0;transition:opacity .5s .35s}.move .big .shown .t,.move .big .shown small{opacity:1}
+.move .reel>span{transform:none;transition:transform 1.5s .1s var(--soft)}.move .shown .reel>span{transform:translateY(-75%)}
+.move .list li,.move .know p,.move tbody tr,.move address a{opacity:0;transform:translateY(26px);transition:opacity .4s calc(var(--n)*.06s),transform .9s calc(var(--n)*.06s) var(--soft)}
+.move .shown li,.move .shown p,.move tbody.shown tr,.move .shown a{opacity:1;transform:none}
+.move figure[data-in]{opacity:0;transform:translateY(60px) rotate(1.2deg);transition:opacity .4s calc(var(--n,0)*.1s),transform 1.1s calc(var(--n,0)*.1s) var(--soft)}.move figure.shown{opacity:1;transform:none}
+.move .names .shown i{animation:late .5s .35s both}@keyframes late{from{opacity:0}}
+.move .names [data-in]:not(.shown) i{opacity:0}
+.move .lead .w{opacity:.2;transition:opacity .25s}.move .lead .w.lit{opacity:1}
+/* the shop builds itself */
+.move .house{transform:translateY(625px);transition:transform .95s cubic-bezier(.2,.9,.25,1)}.move .seen .house{transform:none}
+.move .bush{transform:scale(0);transition:transform .9s calc(.75s + var(--b)*.07s) var(--spring)}.move .seen .bush{transform:none}
+.move .flag{transform:scaleX(0) rotate(-30deg);transition:transform 1.2s 1.2s var(--spring)}.move .seen .flag{transform:none}
+.move .gold{opacity:0}.move .seen .gold{opacity:1;transition:opacity .15s 1.75s}
+.move .awn{transform:scaleY(0);transition:transform 1.1s .95s var(--spring)}.move .seen .awn{transform:none}
+.move .dark{opacity:.82}.move .seen .dark{opacity:0;transition:opacity .12s 1.65s}
+.move .beam{opacity:0}.move .seen .beam{opacity:.2;transition:opacity .12s 1.65s}
+.move .seat{transform:translateY(-760px);transition:transform 1s 1.35s cubic-bezier(.3,0,.6,1)}
+.move .seen .seat{transform:none;transition:none;animation:drop .95s 1.35s both}.move .seen .seat.b{animation-delay:1.52s}
+@keyframes drop{0%{transform:translateY(-760px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}48%{transform:none;animation-timing-function:cubic-bezier(.1,.6,.4,1)}66%{transform:translateY(-46px);animation-timing-function:cubic-bezier(.6,0,.9,.4)}82%{transform:none;animation-timing-function:cubic-bezier(.1,.6,.4,1)}91%{transform:translateY(-10px);animation-timing-function:cubic-bezier(.6,0,.9,.4)}100%{transform:none}}
+.move .seen .lamp{animation:swing 3.4s .8s both}.move .seen .lamp.b{animation-delay:.9s}.move .seen .sign{animation:swing 3s .85s both}.move .seen .sign.b{animation-delay:1s}
+@keyframes swing{0%{transform:rotate(0)}8%{transform:rotate(13deg)}22%{transform:rotate(-10deg)}38%{transform:rotate(7deg)}54%{transform:rotate(-4.4deg)}70%{transform:rotate(2.4deg)}85%{transform:rotate(-1deg)}100%{transform:rotate(0)}}
+}
+@media(hover:hover) and (pointer:fine){.names li:hover a::before{transform:none}.names li:hover .m{transform:translateX(clamp(6px,1.6vw,26px))}}
+.names a:focus-visible::before{transform:none}
+/* room for the tails of y and q in the big names */
+.names{--nf:clamp(58px,12.4vw,190px)}@media(max-width:700px){.names{--nf:clamp(56px,18.5vw,120px)}}
+.names .m{padding:4px calc(var(--nf)*.12) calc(var(--nf)*.32) 4px;margin:-4px calc(var(--nf)*-.12) calc(var(--nf)*-.32) -4px}
+.names a{padding-bottom:calc(var(--nf)*.2)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html:not(.play) :is(.spin,.band i){animation:none}}
+</style>
+<script>{const c=document.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)c.add('move');/* if setup never finishes, show the plain page */setTimeout(()=>{if(!window.pageReady)c.remove('js','move')},4000)}</script>
+</head>
+<body>
+<main>
+<section class="hero" id="top">
+  <header>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=2215+W+Main+Street+Richmond+VA+23220">2215 W Main St, in the Fan</a>
+    <span>Open Tue–Sat</span>
+  </header>
+  <h1 aria-label="Main Street Barber"><span><b>Main</b></span> <span><b>Street</b></span> <span><b>Barber</b></span></h1>
+  <div class="gap"></div>
+  <div class="foot">
+    <div class="go">
+      <a class="btn" href="https://main-street-barber-rva.square.site/s/appointments">Book your cut</a>
+      <a class="call" href="tel:+18043551696">(804) 355-1696</a>
+    </div>
+    <p>Haircuts, skin fades, beard trims and shaves, with free coffee.</p>
+  </div>
+  <canvas id="pole" aria-hidden="true"></canvas>
+  <button id="pause" aria-pressed="false" aria-label="Pause the barber pole"><svg class="s" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="p" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><span>Play</span></button>
+</section>
+
+<div class="band" aria-hidden="true"><i></i></div>
+<section id="prices" class="white">
+ <div class="wrap">
+  <h2 data-in><span class="m"><b style="--i:0">Prices</b></span></h2>
+  <ul class="big"><li data-in><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n"><span class="m"><b>Classic cut</b></span><small>Clippers and scissors, tapered</small></span><span class="t">30 min</span><span class="c"><span class="sr">$40</span><span class="reel" aria-hidden="true"><span><i>$65</i><i>$20</i><i>$35</i><i>$40</i></span></span></span></a></li><li data-in><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n"><span class="m"><b>Skin fade</b></span></span><span class="t">45 min</span><span class="c"><span class="sr">$45</span><span class="reel" aria-hidden="true"><span><i>$30</i><i>$60</i><i>$20</i><i>$45</i></span></span></span></a></li><li data-in><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n"><span class="m"><b>Cut and beard trim</b></span></span><span class="t">1 hour</span><span class="c"><span class="sr">$60</span><span class="reel" aria-hidden="true"><span><i>$25</i><i>$45</i><i>$30</i><i>$60</i></span></span></span></a></li></ul>
+  <div class="cols"><div><h3>More cuts</h3><ul class="list" data-in><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Skin fade and beard trim</span><span class="t">1 hour</span><span class="c">$65</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Long hair or all-scissor cut</span><span class="t">45 min</span><span class="c">$45</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Seniors, 65 and up</span><span class="t">30 min</span><span class="c">$30</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Shape up<small>Ears and neckline only</small></span><span class="t">15 min</span><span class="c">$20</span></a></li></ul></div><div><h3>Beards and shaves</h3><ul class="list" data-in><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Beard trim, straight razor<small>With lather</small></span><span class="t">30 min</span><span class="c">$35</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Beard trim, clippers</span><span class="t">30 min</span><span class="c">$30</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Face shave</span><span class="t">30 min</span><span class="c">$40</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Razor head shave<small>Hot towel and foam</small></span><span class="t">45 min</span><span class="c">$40</span></a></li></ul></div><div><h3>Kids</h3><ul class="list" data-in><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">12 and under</span><span class="t">30 min</span><span class="c">$30</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">13 and up</span><span class="t">30 min</span><span class="c">$35</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Kids skin fade</span><span class="t">45 min</span><span class="c">$40</span></a></li><li><a href="https://main-street-barber-rva.square.site/s/appointments"><span class="n">Kids long hair</span><span class="t">45 min</span><span class="c">$40</span></a></li></ul></div></div>
+  <div class="know" data-in>
+   <p><b>$5 off with a valid ID</b> for college undergrads, military and first responders on classic cuts and skin fades.</p>
+   <p><b>Long or thick hair</b> can take more time and cost a little more, so ask your barber.</p>
+   <p><b>Need to cancel?</b> Call at least 2 hours ahead. Later than that, or a no-show, is charged the full price. Sick or have an emergency? Call and we’ll work with you.</p>
+  </div>
+ </div>
+</section>
+
+<section id="barbers" class="navy">
+ <div class="wrap">
+  <h2 data-in><span class="m"><b style="--i:0">Pick</b></span> <span class="m"><b style="--i:1">your</b></span> <span class="m"><b style="--i:2">barber</b></span></h2>
+  <ul class="names"><li data-in><a href="https://main-street-barber-rva.square.site/s/appointments" aria-label="Book with Tareq"><span class="m"><b>Tareq</b></span><i>Book<em> with Tareq</em></i></a></li><li data-in><a href="https://main-street-barber-rva.square.site/s/appointments" aria-label="Book with Sheila"><span class="m"><b>Sheila</b></span><i>Book<em> with Sheila</em></i></a></li><li data-in><a href="https://main-street-barber-rva.square.site/s/appointments" aria-label="Book with Ryan"><span class="m"><b>Ryan</b></span><i>Book<em> with Ryan</em></i></a></li><li data-in><a href="https://main-street-barber-rva.square.site/s/appointments" aria-label="Book with Jerry"><span class="m"><b>Jerry</b></span><i>Book<em> with Jerry</em></i></a></li><li data-in><a href="https://main-street-barber-rva.square.site/s/appointments" aria-label="Book with Rae. Back in the new year"><span class="m"><b>Rae</b></span><i>Back in the new year</i></a></li></ul>
+ </div>
+</section>
+
+<div class="band" aria-hidden="true"><i></i></div>
+<section id="reviews" class="white">
+ <h2 class="sr">Reviews</h2>
+ <div class="wrap rev">
+  <div class="score" data-in><strong aria-label="4.8">4.8</strong><p>out of 5 on Google, from more than 200 reviews.</p></div>
+  <figure class="lead"><blockquote>I’ve been in the city for 20 years and have seen a lot of barbers. Ryan is THE guy. His attention to detail and professionalism are leagues above his peers. Bonus points; he’s a great guy. I wish I found him years ago.</blockquote><figcaption>Erick Picard</figcaption></figure>
+  <figure data-in><blockquote>I was recommended to Tareq from my roommate at the time almost seven years ago and he does an incredible job with haircuts and beard shape ups. I always get compliments leaving the shop after he’s done because of his attention to detail making sure everything looks perfect. […]</blockquote><figcaption>Alex Kuhn</figcaption></figure>
+  <figure data-in><blockquote>Lovely shop and nice to have a free coffee while I was in the chair!! I tagged along with my husband and was happy they could cut my hair too. […]</blockquote><figcaption>Laura K</figcaption></figure>
+  <figure data-in><blockquote>[…] Thank you Tareq! My first time there but not my last. […]</blockquote><figcaption>Craig McFarland</figcaption></figure>
+ </div>
+</section>
+
+<section class="street" id="shop"><svg class="shop wide" viewBox="-12 0 1310 620" role="img" aria-label="Drawing of the shop on West Main: white front, one big window with the shop's name on it, a black and white striped awning, a brick planter, a flag and two red chairs"><g class="house"><path d="M10 620V40h1180v580z" fill="#fff"/><path d="M10 64h1180M10 82h1180M10 100h1180M10 118h1180M10 136h1180" stroke="#ded6d2" stroke-width="2.5"/>
+<path d="M0 22h1200v20H0z" fill="#fff"/><path d="M0 42h1200v6H0z" fill="#ded6d2"/><path d="M0 150h1200v9H0z" fill="#17171f"/><path d="M0 159h1200v9H0z" fill="#fff"/><path d="M0 168h1200v4H0z" fill="#ded6d2"/>
+<path d="M42 236h146v328H42z" fill="#ded6d2"/><path d="M47 240h66v324H47zM117 240h66v324h-66z" fill="#fff"/><path d="M57 420V300a23 26 0 0 1 46 0v120zM127 420V300a23 26 0 0 1 46 0v120zM57 440h46v104H57zM127 440h46v104h-46z" fill="none" stroke="#17171f" stroke-width="4"/><circle cx="109" cy="432" r="4" fill="#17171f"/><circle cx="121" cy="432" r="4" fill="#17171f"/>
+<path d="M26 564h180v28H26z" fill="#a8392b"/><path d="M20 564h192v9H20z" fill="#c04a39"/><path d="M26 588h180M62 573v15M98 573v15M134 573v15M170 573v15M44 588v4M80 588v4M116 588v4M152 588v4M188 588v4" stroke="#d98a78" stroke-width="2" opacity=".55"/><path d="M14 592h204v28H14z" fill="#a8392b"/><path d="M8 592h216v9H8z" fill="#c04a39"/><path d="M14 616h204M50 601v15M86 601v15M122 601v15M158 601v15M194 601v15M32 616v4M68 616v4M104 616v4M140 616v4M176 616v4M212 616v4" stroke="#d98a78" stroke-width="2" opacity=".55"/>
+<path d="M208 172h26v372H208z" fill="#fff"/><path d="M215 190h12v210H215z" fill="#fff" stroke="#17171f" stroke-width="4"/><path d="M215 416h12v112H215z" fill="#fff" stroke="#17171f" stroke-width="4"/><path d="M240 180h116v52H240z" fill="#2a0a10"/><path d="M240 180h116v52H240z" fill="none" stroke="#17171f" stroke-width="5"/>
+<path d="M238 244h120v350H238z" fill="#fff" stroke="#ded6d2" stroke-width="4"/><path d="M270 274h56v256h-56z" fill="#8c0a13" stroke="#17171f" stroke-width="7"/><path d="M304 278h18l-34 248h-14z" fill="#fff" opacity=".12"/><path d="M242 556h112v36H242z" fill="#17171f"/><circle cx="342" cy="430" r="6" fill="#8a8590"/>
+<g class="sign" style="transform-origin:298px 318px"><path d="M280 340l18-22 18 22" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="266" y="340" width="64" height="30" rx="4" fill="#fff"/><text x="298" y="361" text-anchor="middle" font-family="Hanken,sans-serif" font-weight="800" font-size="18" fill="#c1121c">OPEN</text></g>
+<path d="M232 594h132v26H232z" fill="#8d8a92"/>
+<clipPath id="gwide"><path d="M378 244h730v256H378z"/></clipPath><path d="M378 180h730v52H378z" fill="#2a0a10"/><path d="M451 232l40-52h36l-40 52zM780 232l40-52h22l-40 52z" fill="#fff" opacity=".12"/>
+<g clip-path="url(#gwide)"><path d="M378 244h730v256H378z" fill="#8c0a13"/><path d="M378 244h730v96H378z" fill="#a50d17"/>
+<g class="lamp a" style="transform-origin:480.2px 244px"><path class="beam" d="M460.2 296h40l48 210h-136z" fill="#ffd9c9"/><path d="M480.2 244v34" stroke="#fff" stroke-width="3"/><path d="M456.2 296a24 21 0 0 1 48 0z" fill="#fff"/></g><g class="lamp b" style="transform-origin:713.8px 244px"><path class="beam" d="M693.8 296h40l48 210h-136z" fill="#ffd9c9"/><path d="M713.8 244v34" stroke="#fff" stroke-width="3"/><path d="M689.8 296a24 21 0 0 1 48 0z" fill="#fff"/></g><g class="lamp a" style="transform-origin:918.2px 244px"><path class="beam" d="M898.2 296h40l48 210h-136z" fill="#ffd9c9"/><path d="M918.2 244v34" stroke="#fff" stroke-width="3"/><path d="M894.2 296a24 21 0 0 1 48 0z" fill="#fff"/></g>
+<circle cx="871" cy="326" r="24" fill="#fff" stroke="#17171f" stroke-width="5"/><g stroke="#17171f" stroke-linecap="round"><path class="hh" style="transform-origin:871px 326px" d="M871 326v-10" stroke-width="5"/><path class="mm" style="transform-origin:871px 326px" d="M871 326v-16" stroke-width="3"/></g>
+<g fill="#17171f"><rect x="806.8" y="350" width="26" height="18" rx="7"/><rect x="792.8" y="372" width="54" height="62" rx="13"/><rect x="786.8" y="428" width="76" height="17" rx="8"/><rect x="820.8" y="445" width="10" height="36"/><rect x="798.8" y="480" width="54" height="14" rx="6"/></g><g fill="#17171f"><rect x="930.9" y="350" width="26" height="18" rx="7"/><rect x="916.9" y="372" width="54" height="62" rx="13"/><rect x="910.9" y="428" width="76" height="17" rx="8"/><rect x="944.9" y="445" width="10" height="36"/><rect x="922.9" y="480" width="54" height="14" rx="6"/></g>
+<clipPath id="gwidep"><path d="M1047 240h38v196h-38z"/></clipPath><path d="M1047 240h38v196h-38z" fill="#fff"/><g clip-path="url(#gwidep)"><g class="spin big"><path d="M1042 150l48-27v20l-48 27z" fill="#c1121c"/><path d="M1042 186l48-27v20l-48 27z" fill="#15157a"/><path d="M1042 222l48-27v20l-48 27z" fill="#c1121c"/><path d="M1042 258l48-27v20l-48 27z" fill="#15157a"/><path d="M1042 294l48-27v20l-48 27z" fill="#c1121c"/><path d="M1042 330l48-27v20l-48 27z" fill="#15157a"/><path d="M1042 366l48-27v20l-48 27z" fill="#c1121c"/><path d="M1042 402l48-27v20l-48 27z" fill="#15157a"/><path d="M1042 438l48-27v20l-48 27z" fill="#c1121c"/><path d="M1042 474l48-27v20l-48 27z" fill="#15157a"/><path d="M1042 510l48-27v20l-48 27z" fill="#c1121c"/><path d="M1042 546l48-27v20l-48 27z" fill="#15157a"/><path d="M1042 582l48-27v20l-48 27z" fill="#c1121c"/><path d="M1042 618l48-27v20l-48 27z" fill="#15157a"/></g></g><path d="M1041 436h50v14h-50z" fill="#8a8590"/><path d="M1046 450a20 20 0 0 0 40 0z" fill="#b5b1ba"/>
+<path class="dark" d="M378 244h730v256H378z" fill="#2a0206"/><path d="M670 244h70L553 500h-70zM787 244h24L670 500h-24z" fill="#fff" opacity=".1"/></g>
+<g class="gold"  fill="#fff" text-anchor="middle" font-family="Ultra,serif"><path id="gwidea" d="M483 352a96 80 0 0 1 184 0" fill="none"/><text font-size="25" letter-spacing="2"><textPath href="#gwidea" startOffset="50%">MAIN STREET</textPath></text><path d="M487 366h176v4h-176zM487 416h176v4h-176z"/><text x="575" y="406" font-size="36" letter-spacing="1">BARBER</text>
+<path d="M560 340h30v26h-30zM560 420h30v26h-30z"/><path d="M560 358l30-15v11l-24 12h-6zM560 442l30-15v11l-16 8h-14z" fill="#c1121c"/><path d="M557 340a18 16 0 0 1 36 0zM557 446a18 16 0 0 0 36 0z"/></g>
+<path d="M743 244v256" stroke="#17171f" stroke-width="6"/><path d="M378 180h730v52H378zM378 244h730v256H378z" fill="none" stroke="#17171f" stroke-width="6"/>
+<path d="M378 520h730" stroke="#ded6d2" stroke-width="4"/><path d="M1120 172h30v372H1120z" fill="#fff"/><path d="M1127 190h16v210H1127z" fill="#fff" stroke="#17171f" stroke-width="4"/><path d="M1127 416h16v112H1127z" fill="#fff" stroke="#17171f" stroke-width="4"/><path d="M1166 172h24v448h-24z" fill="#ded6d2"/></g><g class="sign b" style="transform-origin:364px 200px"><path d="M352 200h40" stroke="#17171f" stroke-width="5"/><path d="M346 206h50v84h-50z" fill="#fff" stroke="#ded6d2" stroke-width="3"/><path d="M364 224h14v44h-14z" fill="#fff" stroke="#17171f" stroke-width="2"/><path d="M364 244l14-10v10l-14 10zM364 264l14-10v10l-6 4h-8z" fill="#c1121c"/><path d="M362 224a9 9 0 0 1 18 0zM362 268a9 9 0 0 0 18 0z" fill="#17171f"/></g><g class="awn" style="transform-origin:115px 176px"><path fill="#17171f" d="M36.0 178H50.4L37.3 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M50.4 178H64.7L54.5 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M64.7 178H79.1L71.8 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M79.1 178H93.5L89.1 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M93.5 178H107.8L106.4 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M107.8 178H122.2L123.6 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M122.2 178H136.5L140.9 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M136.5 178H150.9L158.2 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M150.9 178H165.3L175.5 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M165.3 178H179.6L192.7 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M179.6 178H194.0L210.0 262v12a8.6 11 0 0 1 -17.3 0v-12z"/></g><g class="bush" style="transform-origin:439px 562px;--b:0"><path d="M393 562c-14-22 4-42 18-40 2-22 30-28 40-10 18-10 36 6 30 22 14 6 12 24 4 28z" fill="#2c6b3c"/><path d="M415 540a9 9 0 0 1 16-6M447 528a9 9 0 0 1 16 4M433 550a8 8 0 0 1 14-3" fill="none" stroke="#4c9a5e" stroke-width="4" stroke-linecap="round"/></g><g class="bush" style="transform-origin:560px 567px;--b:1"><path d="M514 567c-14-22 4-42 18-40 2-22 30-28 40-10 18-10 36 6 30 22 14 6 12 24 4 28z" fill="#2c6b3c"/><path d="M536 545a9 9 0 0 1 16-6M568 533a9 9 0 0 1 16 4M554 555a8 8 0 0 1 14-3" fill="none" stroke="#4c9a5e" stroke-width="4" stroke-linecap="round"/></g><g class="bush" style="transform-origin:682px 562px;--b:2"><path d="M636 562c-14-22 4-42 18-40 2-22 30-28 40-10 18-10 36 6 30 22 14 6 12 24 4 28z" fill="#2c6b3c"/><path d="M658 540a9 9 0 0 1 16-6M690 528a9 9 0 0 1 16 4M676 550a8 8 0 0 1 14-3" fill="none" stroke="#4c9a5e" stroke-width="4" stroke-linecap="round"/></g><g class="bush" style="transform-origin:804px 567px;--b:3"><path d="M758 567c-14-22 4-42 18-40 2-22 30-28 40-10 18-10 36 6 30 22 14 6 12 24 4 28z" fill="#2c6b3c"/><path d="M780 545a9 9 0 0 1 16-6M812 533a9 9 0 0 1 16 4M798 555a8 8 0 0 1 14-3" fill="none" stroke="#4c9a5e" stroke-width="4" stroke-linecap="round"/></g><g class="bush" style="transform-origin:926px 562px;--b:4"><path d="M880 562c-14-22 4-42 18-40 2-22 30-28 40-10 18-10 36 6 30 22 14 6 12 24 4 28z" fill="#2c6b3c"/><path d="M902 540a9 9 0 0 1 16-6M934 528a9 9 0 0 1 16 4M920 550a8 8 0 0 1 14-3" fill="none" stroke="#4c9a5e" stroke-width="4" stroke-linecap="round"/></g><g class="bush" style="transform-origin:1047px 567px;--b:5"><path d="M1001 567c-14-22 4-42 18-40 2-22 30-28 40-10 18-10 36 6 30 22 14 6 12 24 4 28z" fill="#2c6b3c"/><path d="M1023 545a9 9 0 0 1 16-6M1055 533a9 9 0 0 1 16 4M1041 555a8 8 0 0 1 14-3" fill="none" stroke="#4c9a5e" stroke-width="4" stroke-linecap="round"/></g><g class="house"><path d="M372 560h742v60H372z" fill="#a8392b"/><path d="M366 560h754v9H366z" fill="#c04a39"/><path d="M372 584h742M372 599h742M372 614h742M408 569v15M444 569v15M480 569v15M516 569v15M552 569v15M588 569v15M624 569v15M660 569v15M696 569v15M732 569v15M768 569v15M804 569v15M840 569v15M876 569v15M912 569v15M948 569v15M984 569v15M1020 569v15M1056 569v15M1092 569v15M390 584v15M426 584v15M462 584v15M498 584v15M534 584v15M570 584v15M606 584v15M642 584v15M678 584v15M714 584v15M750 584v15M786 584v15M822 584v15M858 584v15M894 584v15M930 584v15M966 584v15M1002 584v15M1038 584v15M1074 584v15M1110 584v15M408 599v15M444 599v15M480 599v15M516 599v15M552 599v15M588 599v15M624 599v15M660 599v15M696 599v15M732 599v15M768 599v15M804 599v15M840 599v15M876 599v15M912 599v15M948 599v15M984 599v15M1020 599v15M1056 599v15M1092 599v15M390 614v6M426 614v6M462 614v6M498 614v6M534 614v6M570 614v6M606 614v6M642 614v6M678 614v6M714 614v6M750 614v6M786 614v6M822 614v6M858 614v6M894 614v6M930 614v6M966 614v6M1002 614v6M1038 614v6M1074 614v6M1110 614v6" stroke="#d98a78" stroke-width="2" opacity=".55"/></g><g class="flag" style="transform-origin:1120px 372px"><path d="M1120 372L1165 184" stroke="#8a6a45" stroke-width="7" stroke-linecap="round"/><circle cx="1166" cy="180" r="6.5" fill="#d8b25a"/>
+<g fill="none" stroke-width="6.97"><path d="M1164 196.0q29.5 -10.6 59.0 0t59.0 0" stroke="#c1121c"/><path d="M1164 202.4q29.5 -10.6 59.0 0t59.0 0" stroke="#fff"/><path d="M1164 208.7q29.5 -10.6 59.0 0t59.0 0" stroke="#c1121c"/><path d="M1164 215.1q29.5 -10.6 59.0 0t59.0 0" stroke="#fff"/><path d="M1164 221.5q29.5 -10.6 59.0 0t59.0 0" stroke="#c1121c"/><path d="M1164 227.9q29.5 -10.6 59.0 0t59.0 0" stroke="#fff"/><path d="M1164 234.2q29.5 -10.6 59.0 0t59.0 0" stroke="#c1121c"/><path d="M1164 240.6q29.5 -10.6 59.0 0t59.0 0" stroke="#fff"/><path d="M1164 247.0q29.5 -10.6 59.0 0t59.0 0" stroke="#c1121c"/><path d="M1164 253.3q29.5 -10.6 59.0 0t59.0 0" stroke="#fff"/><path d="M1164 259.7q29.5 -10.6 59.0 0t59.0 0" stroke="#c1121c"/><path d="M1164 266.1q29.5 -10.6 59.0 0t59.0 0" stroke="#fff"/><path d="M1164 272.5q29.5 -10.6 59.0 0t59.0 0" stroke="#c1121c"/></g>
+<path d="M1164 192.8q29.5 -10.6 49.6 -2.1v44.6q-20.1 -8.3 -49.6 2.1z" fill="#15157a"/><circle cx="1171.9" cy="194.7" r="1.7" fill="#fff"/><circle cx="1180.4" cy="194.7" r="1.7" fill="#fff"/><circle cx="1188.8" cy="194.7" r="1.7" fill="#fff"/><circle cx="1197.2" cy="194.7" r="1.7" fill="#fff"/><circle cx="1205.6" cy="194.7" r="1.7" fill="#fff"/><circle cx="1176.1" cy="203.3" r="1.7" fill="#fff"/><circle cx="1184.6" cy="203.3" r="1.7" fill="#fff"/><circle cx="1193.0" cy="203.3" r="1.7" fill="#fff"/><circle cx="1201.4" cy="203.3" r="1.7" fill="#fff"/><circle cx="1171.9" cy="211.9" r="1.7" fill="#fff"/><circle cx="1180.4" cy="211.9" r="1.7" fill="#fff"/><circle cx="1188.8" cy="211.9" r="1.7" fill="#fff"/><circle cx="1197.2" cy="211.9" r="1.7" fill="#fff"/><circle cx="1205.6" cy="211.9" r="1.7" fill="#fff"/><circle cx="1176.1" cy="220.5" r="1.7" fill="#fff"/><circle cx="1184.6" cy="220.5" r="1.7" fill="#fff"/><circle cx="1193.0" cy="220.5" r="1.7" fill="#fff"/><circle cx="1201.4" cy="220.5" r="1.7" fill="#fff"/><circle cx="1171.9" cy="229.1" r="1.7" fill="#fff"/><circle cx="1180.4" cy="229.1" r="1.7" fill="#fff"/><circle cx="1188.8" cy="229.1" r="1.7" fill="#fff"/><circle cx="1197.2" cy="229.1" r="1.7" fill="#fff"/><circle cx="1205.6" cy="229.1" r="1.7" fill="#fff"/></g><g class="seat a"><g><path d="M655 548l-8 72m70-72l8 72M647 590h78" fill="none" stroke="#15157a" stroke-width="6" stroke-linecap="round"/>
+<path d="M649 540c-6-46 2-74 37-74s43 28 37 74z" fill="#c1121c"/><path d="M686 474v60M668 480l5 54m31-54l-5 54" stroke="#7d0810" stroke-width="4" stroke-linecap="round"/>
+<rect x="641" y="534" width="90" height="18" rx="9" fill="#e02a33"/><path d="M637 512h16m66 0h16" stroke="#15157a" stroke-width="7" stroke-linecap="round"/></g></g><g class="seat b"><g><path d="M805 548l-8 72m70-72l8 72M797 590h78" fill="none" stroke="#15157a" stroke-width="6" stroke-linecap="round"/>
+<path d="M799 540c-6-46 2-74 37-74s43 28 37 74z" fill="#c1121c"/><path d="M836 474v60M818 480l5 54m31-54l-5 54" stroke="#7d0810" stroke-width="4" stroke-linecap="round"/>
+<rect x="791" y="534" width="90" height="18" rx="9" fill="#e02a33"/><path d="M787 512h16m66 0h16" stroke="#15157a" stroke-width="7" stroke-linecap="round"/></g></g></svg><svg class="shop tall" viewBox="0 0 826 620" role="img" aria-label="Drawing of the shop on West Main: white front, one big window with the shop's name on it, a black and white striped awning, a brick planter, a flag and two red chairs"><g class="house"><path d="M10 620V40h740v580z" fill="#fff"/><path d="M10 64h740M10 82h740M10 100h740M10 118h740M10 136h740" stroke="#ded6d2" stroke-width="2.5"/>
+<path d="M0 22h760v20H0z" fill="#fff"/><path d="M0 42h760v6H0z" fill="#ded6d2"/><path d="M0 150h760v9H0z" fill="#17171f"/><path d="M0 159h760v9H0z" fill="#fff"/><path d="M0 168h760v4H0z" fill="#ded6d2"/>
+<path d="M42 236h146v328H42z" fill="#ded6d2"/><path d="M47 240h66v324H47zM117 240h66v324h-66z" fill="#fff"/><path d="M57 420V300a23 26 0 0 1 46 0v120zM127 420V300a23 26 0 0 1 46 0v120zM57 440h46v104H57zM127 440h46v104h-46z" fill="none" stroke="#17171f" stroke-width="4"/><circle cx="109" cy="432" r="4" fill="#17171f"/><circle cx="121" cy="432" r="4" fill="#17171f"/>
+<path d="M26 564h180v28H26z" fill="#a8392b"/><path d="M20 564h192v9H20z" fill="#c04a39"/><path d="M26 588h180M62 573v15M98 573v15M134 573v15M170 573v15M44 588v4M80 588v4M116 588v4M152 588v4M188 588v4" stroke="#d98a78" stroke-width="2" opacity=".55"/><path d="M14 592h204v28H14z" fill="#a8392b"/><path d="M8 592h216v9H8z" fill="#c04a39"/><path d="M14 616h204M50 601v15M86 601v15M122 601v15M158 601v15M194 601v15M32 616v4M68 616v4M104 616v4M140 616v4M176 616v4M212 616v4" stroke="#d98a78" stroke-width="2" opacity=".55"/>
+<path d="M208 172h26v372H208z" fill="#fff"/><path d="M215 190h12v210H215z" fill="#fff" stroke="#17171f" stroke-width="4"/><path d="M215 416h12v112H215z" fill="#fff" stroke="#17171f" stroke-width="4"/><path d="M240 180h116v52H240z" fill="#2a0a10"/><path d="M240 180h116v52H240z" fill="none" stroke="#17171f" stroke-width="5"/>
+<path d="M238 244h120v350H238z" fill="#fff" stroke="#ded6d2" stroke-width="4"/><path d="M270 274h56v256h-56z" fill="#8c0a13" stroke="#17171f" stroke-width="7"/><path d="M304 278h18l-34 248h-14z" fill="#fff" opacity=".12"/><path d="M242 556h112v36H242z" fill="#17171f"/><circle cx="342" cy="430" r="6" fill="#8a8590"/>
+<g class="sign" style="transform-origin:298px 318px"><path d="M280 340l18-22 18 22" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="266" y="340" width="64" height="30" rx="4" fill="#fff"/><text x="298" y="361" text-anchor="middle" font-family="Hanken,sans-serif" font-weight="800" font-size="18" fill="#c1121c">OPEN</text></g>
+<path d="M232 594h132v26H232z" fill="#8d8a92"/>
+<clipPath id="gtall"><path d="M378 244h290v256H378z"/></clipPath><path d="M378 180h290v52H378z" fill="#2a0a10"/><path d="M407 232l40-52h36l-40 52zM538 232l40-52h22l-40 52z" fill="#fff" opacity=".12"/>
+<g clip-path="url(#gtall)"><path d="M378 244h290v256H378z" fill="#8c0a13"/><path d="M378 244h290v96H378z" fill="#a50d17"/>
+
+
+
+<clipPath id="gtallp"><path d="M607 240h38v196h-38z"/></clipPath><path d="M607 240h38v196h-38z" fill="#fff"/><g clip-path="url(#gtallp)"><g class="spin big"><path d="M602 150l48-27v20l-48 27z" fill="#c1121c"/><path d="M602 186l48-27v20l-48 27z" fill="#15157a"/><path d="M602 222l48-27v20l-48 27z" fill="#c1121c"/><path d="M602 258l48-27v20l-48 27z" fill="#15157a"/><path d="M602 294l48-27v20l-48 27z" fill="#c1121c"/><path d="M602 330l48-27v20l-48 27z" fill="#15157a"/><path d="M602 366l48-27v20l-48 27z" fill="#c1121c"/><path d="M602 402l48-27v20l-48 27z" fill="#15157a"/><path d="M602 438l48-27v20l-48 27z" fill="#c1121c"/><path d="M602 474l48-27v20l-48 27z" fill="#15157a"/><path d="M602 510l48-27v20l-48 27z" fill="#c1121c"/><path d="M602 546l48-27v20l-48 27z" fill="#15157a"/><path d="M602 582l48-27v20l-48 27z" fill="#c1121c"/><path d="M602 618l48-27v20l-48 27z" fill="#15157a"/></g></g><path d="M601 436h50v14h-50z" fill="#8a8590"/><path d="M606 450a20 20 0 0 0 40 0z" fill="#b5b1ba"/>
+<path class="dark" d="M378 244h290v256H378z" fill="#2a0206"/><path d="M494 244h70L448 500h-70zM540 244h24L494 500h-24z" fill="#fff" opacity=".1"/></g>
+<g class="gold" transform="translate(0 -16)" fill="#fff" text-anchor="middle" font-family="Ultra,serif"><path id="gtalla" d="M405 352a96 80 0 0 1 184 0" fill="none"/><text font-size="25" letter-spacing="2"><textPath href="#gtalla" startOffset="50%">MAIN STREET</textPath></text><path d="M409 366h176v4h-176zM409 416h176v4h-176z"/><text x="497" y="406" font-size="36" letter-spacing="1">BARBER</text>
+<path d="M482 340h30v26h-30zM482 420h30v26h-30z"/><path d="M482 358l30-15v11l-24 12h-6zM482 442l30-15v11l-16 8h-14z" fill="#c1121c"/><path d="M479 340a18 16 0 0 1 36 0zM479 446a18 16 0 0 0 36 0z"/></g>
+<path d="M378 180h290v52H378zM378 244h290v256H378z" fill="none" stroke="#17171f" stroke-width="6"/>
+<path d="M378 520h290" stroke="#ded6d2" stroke-width="4"/><path d="M680 172h30v372H680z" fill="#fff"/><path d="M687 190h16v210H687z" fill="#fff" stroke="#17171f" stroke-width="4"/><path d="M687 416h16v112H687z" fill="#fff" stroke="#17171f" stroke-width="4"/><path d="M726 172h24v448h-24z" fill="#ded6d2"/></g><g class="sign b" style="transform-origin:364px 200px"><path d="M352 200h40" stroke="#17171f" stroke-width="5"/><path d="M346 206h50v84h-50z" fill="#fff" stroke="#ded6d2" stroke-width="3"/><path d="M364 224h14v44h-14z" fill="#fff" stroke="#17171f" stroke-width="2"/><path d="M364 244l14-10v10l-14 10zM364 264l14-10v10l-6 4h-8z" fill="#c1121c"/><path d="M362 224a9 9 0 0 1 18 0zM362 268a9 9 0 0 0 18 0z" fill="#17171f"/></g><g class="awn" style="transform-origin:115px 176px"><path fill="#17171f" d="M36.0 178H50.4L37.3 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M50.4 178H64.7L54.5 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M64.7 178H79.1L71.8 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M79.1 178H93.5L89.1 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M93.5 178H107.8L106.4 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M107.8 178H122.2L123.6 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M122.2 178H136.5L140.9 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M136.5 178H150.9L158.2 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M150.9 178H165.3L175.5 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#fff" d="M165.3 178H179.6L192.7 262v12a8.6 11 0 0 1 -17.3 0v-12z"/><path fill="#17171f" d="M179.6 178H194.0L210.0 262v12a8.6 11 0 0 1 -17.3 0v-12z"/></g><g class="bush" style="transform-origin:450px 562px;--b:0"><path d="M404 562c-14-22 4-42 18-40 2-22 30-28 40-10 18-10 36 6 30 22 14 6 12 24 4 28z" fill="#2c6b3c"/><path d="M426 540a9 9 0 0 1 16-6M458 528a9 9 0 0 1 16 4M444 550a8 8 0 0 1 14-3" fill="none" stroke="#4c9a5e" stroke-width="4" stroke-linecap="round"/></g><g class="bush" style="transform-origin:596px 567px;--b:1"><path d="M550 567c-14-22 4-42 18-40 2-22 30-28 40-10 18-10 36 6 30 22 14 6 12 24 4 28z" fill="#2c6b3c"/><path d="M572 545a9 9 0 0 1 16-6M604 533a9 9 0 0 1 16 4M590 555a8 8 0 0 1 14-3" fill="none" stroke="#4c9a5e" stroke-width="4" stroke-linecap="round"/></g><g class="house"><path d="M372 560h302v60H372z" fill="#a8392b"/><path d="M366 560h314v9H366z" fill="#c04a39"/><path d="M372 584h302M372 599h302M372 614h302M408 569v15M444 569v15M480 569v15M516 569v15M552 569v15M588 569v15M624 569v15M660 569v15M390 584v15M426 584v15M462 584v15M498 584v15M534 584v15M570 584v15M606 584v15M642 584v15M408 599v15M444 599v15M480 599v15M516 599v15M552 599v15M588 599v15M624 599v15M660 599v15M390 614v6M426 614v6M462 614v6M498 614v6M534 614v6M570 614v6M606 614v6M642 614v6" stroke="#d98a78" stroke-width="2" opacity=".55"/></g><g class="flag" style="transform-origin:680px 372px"><path d="M680 372L725 184" stroke="#8a6a45" stroke-width="7" stroke-linecap="round"/><circle cx="726" cy="180" r="6.5" fill="#d8b25a"/>
+<g fill="none" stroke-width="5.78"><path d="M724 196.0q24.0 -8.6 48.0 0t48.0 0" stroke="#c1121c"/><path d="M724 201.2q24.0 -8.6 48.0 0t48.0 0" stroke="#fff"/><path d="M724 206.4q24.0 -8.6 48.0 0t48.0 0" stroke="#c1121c"/><path d="M724 211.6q24.0 -8.6 48.0 0t48.0 0" stroke="#fff"/><path d="M724 216.7q24.0 -8.6 48.0 0t48.0 0" stroke="#c1121c"/><path d="M724 221.9q24.0 -8.6 48.0 0t48.0 0" stroke="#fff"/><path d="M724 227.1q24.0 -8.6 48.0 0t48.0 0" stroke="#c1121c"/><path d="M724 232.3q24.0 -8.6 48.0 0t48.0 0" stroke="#fff"/><path d="M724 237.5q24.0 -8.6 48.0 0t48.0 0" stroke="#c1121c"/><path d="M724 242.7q24.0 -8.6 48.0 0t48.0 0" stroke="#fff"/><path d="M724 247.8q24.0 -8.6 48.0 0t48.0 0" stroke="#c1121c"/><path d="M724 253.0q24.0 -8.6 48.0 0t48.0 0" stroke="#fff"/><path d="M724 258.2q24.0 -8.6 48.0 0t48.0 0" stroke="#c1121c"/></g>
+<path d="M724 193.4q24.0 -8.6 40.3 -1.7v36.3q-16.3 -6.7 -40.3 1.7z" fill="#15157a"/><circle cx="730.5" cy="194.9" r="1.3" fill="#fff"/><circle cx="737.3" cy="194.9" r="1.3" fill="#fff"/><circle cx="744.2" cy="194.9" r="1.3" fill="#fff"/><circle cx="751.0" cy="194.9" r="1.3" fill="#fff"/><circle cx="757.9" cy="194.9" r="1.3" fill="#fff"/><circle cx="733.9" cy="201.9" r="1.3" fill="#fff"/><circle cx="740.7" cy="201.9" r="1.3" fill="#fff"/><circle cx="747.6" cy="201.9" r="1.3" fill="#fff"/><circle cx="754.4" cy="201.9" r="1.3" fill="#fff"/><circle cx="730.5" cy="208.9" r="1.3" fill="#fff"/><circle cx="737.3" cy="208.9" r="1.3" fill="#fff"/><circle cx="744.2" cy="208.9" r="1.3" fill="#fff"/><circle cx="751.0" cy="208.9" r="1.3" fill="#fff"/><circle cx="757.9" cy="208.9" r="1.3" fill="#fff"/><circle cx="733.9" cy="215.9" r="1.3" fill="#fff"/><circle cx="740.7" cy="215.9" r="1.3" fill="#fff"/><circle cx="747.6" cy="215.9" r="1.3" fill="#fff"/><circle cx="754.4" cy="215.9" r="1.3" fill="#fff"/><circle cx="730.5" cy="222.9" r="1.3" fill="#fff"/><circle cx="737.3" cy="222.9" r="1.3" fill="#fff"/><circle cx="744.2" cy="222.9" r="1.3" fill="#fff"/><circle cx="751.0" cy="222.9" r="1.3" fill="#fff"/><circle cx="757.9" cy="222.9" r="1.3" fill="#fff"/></g><g class="seat a"><g><path d="M456 548l-8 72m70-72l8 72M448 590h78" fill="none" stroke="#15157a" stroke-width="6" stroke-linecap="round"/>
+<path d="M450 540c-6-46 2-74 37-74s43 28 37 74z" fill="#c1121c"/><path d="M487 474v60M469 480l5 54m31-54l-5 54" stroke="#7d0810" stroke-width="4" stroke-linecap="round"/>
+<rect x="442" y="534" width="90" height="18" rx="9" fill="#e02a33"/><path d="M438 512h16m66 0h16" stroke="#15157a" stroke-width="7" stroke-linecap="round"/></g></g><g class="seat b"><g><path d="M584 548l-8 72m70-72l8 72M576 590h78" fill="none" stroke="#15157a" stroke-width="6" stroke-linecap="round"/>
+<path d="M578 540c-6-46 2-74 37-74s43 28 37 74z" fill="#c1121c"/><path d="M615 474v60M597 480l5 54m31-54l-5 54" stroke="#7d0810" stroke-width="4" stroke-linecap="round"/>
+<rect x="570" y="534" width="90" height="18" rx="9" fill="#e02a33"/><path d="M566 512h16m66 0h16" stroke="#15157a" stroke-width="7" stroke-linecap="round"/></g></g></svg></section>
+
+<section id="visit" class="navy">
+ <div class="wrap">
+  <h2 data-in><span class="m"><b style="--i:0">2215</b></span> <span class="m"><b style="--i:1">West</b></span> <span class="m"><b style="--i:2">Main</b></span></h2>
+  <div class="visit">
+   <div><p class="lede">We’re in the Fan, between Strawberry and Shields. Come a few minutes early and have a coffee.</p>
+    <div class="go"><a class="btn red" href="https://main-street-barber-rva.square.site/s/appointments">Book your cut</a><a class="call" href="https://www.google.com/maps/dir/?api=1&amp;destination=2215+W+Main+Street+Richmond+VA+23220">Get directions</a></div></div>
+   <table><caption>Hours</caption><tbody data-in>
+    <tr data-d="2 3 4 5"><th scope="row">Tuesday to Friday</th><td>10–6</td></tr><tr data-d="6"><th scope="row">Saturday</th><td>10–3</td></tr><tr data-d="0 1"><th scope="row">Sunday and Monday</th><td>Closed</td></tr></tbody></table>
+   <address data-in><a href="tel:+18043551696">(804) 355-1696</a><a href="mailto:mainstreetbarber.rva@gmail.com">mainstreetbarber.rva@gmail.com</a><a href="https://www.instagram.com/mainstreetbarber.rva">Instagram</a><a href="https://www.facebook.com/mainstreetbarberrva">Facebook</a></address>
+  </div>
+  <p class="fine">Design concept for the owner of Main Street Barber. Not the shop’s official website.</p>
+ </div>
+</section>
+</main>
+
+<nav class="bar" aria-label="Main" inert><a class="home" href="#top">Main Street Barber</a><div class="links"><a href="#prices">Prices</a><a href="#barbers">Barbers</a><a href="#reviews">Reviews</a><a href="#visit">Hours</a></div><a class="tel" href="tel:+18043551696">Call</a><a class="btn" href="https://main-street-barber-rva.square.site/s/appointments">Book your cut</a></nav>
+
+<script id="fs" type="x-shader">#version 300 es
+precision highp float;
+uniform vec2 C,S,O,M;uniform float A,R,L,T,P,Q;out vec4 o; // C center px, R radius px, A lean, P pitch, L glass length, T turn, M light nudge
+const float D=9.; // camera distance in pole widths
+const vec3 RED=vec3(.757,.071,.11),NAVY=vec3(.075,.075,.44);
+float bx(float x,float a,float b,float s){return smoothstep(a-s,a+s,x)*(1.-smoothstep(b-s,b+s,x));}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+// distance to the metal cap. c.x = distance from the axis, c.y = height above the glass
+float metal(vec2 c){
+ float d=length(c-vec2(1.05,.08))-.105;                                  // lower ring
+ vec2 b=abs(c-vec2(.5,.31))-vec2(.5-.05*sin(clamp((c.y-.12)/.38,0.,1.)*3.1416)+.02,.24);
+ d=smin(d,length(max(b,0.))+min(max(b.x,b.y),0.),.05);                    // waisted band
+ d=smin(d,length(c-vec2(1.05,.56))-.085,.04);                            // upper ring
+ vec2 e=c-vec2(0.,.56);float k0=length(e/vec2(1.,.84)),k1=length(e/vec2(1.,.7056));
+ float dome=k0*(k0-1.)/max(k1,.001);if(e.y<0.)dome=max(dome,-e.y);
+ d=smin(d,dome,.03);
+ vec2 n=abs(c-vec2(0.,1.45))-vec2(.13,.12);
+ d=smin(d,length(max(n,0.))+min(max(n.x,n.y),0.),.08);
+ d=smin(d,length(c-vec2(.17,1.5))-.05,.03);
+ return smin(d,length(c-vec2(0.,1.76))-.24,.03);}
+float map(vec3 p){vec2 c=vec2(length(p.xz),p.y);return min(max(c.x-1.,c.y-L),metal(vec2(c.x,c.y-L)));}
+vec3 env(vec3 d){ // a red room with two tall windows and a dark floor
+ d.x=-d.x+M.x;d.y+=M.y;
+ vec3 c=mix(vec3(.10,.012,.02),RED*.95,smoothstep(-.5,.15,d.y));
+ c=mix(c,vec3(.93,.94,.97),smoothstep(.2,.7,d.y)*.95);
+ c=mix(c,vec3(.07,.02,.04),bx(d.y,-.12,.10,.05)*.9);
+ float w=bx(d.x,-.86,-.5,.05)+.8*bx(d.x,.62,.8,.04);
+ return mix(c,vec3(1.),clamp(w,0.,1.)*smoothstep(-.75,-.35,d.y));}
+vec4 surf(vec2 q,float px,float ca,float sa){
+ float cp=cos(P),sp=sin(P);
+ // into the pole's own space: y runs along it, +z faces us
+ vec3 ro=vec3(0.,-D*sp,D*cp),t=vec3(q.x,q.y*cp,q.y*sp),rd=normalize(t-ro);
+ float a=dot(rd.xz,rd.xz),h=dot(ro.xz,rd.xz),mn=1e3,s=0.;
+ float near=-h/a;if(abs(q.x)>1.6&&length((ro+rd*near).xz)>1.5)return vec4(0.);
+ s=max(near-2.6,0.);bool hit=false;vec3 p;
+ for(int i=0;i<56;i++){p=ro+rd*s;float d=map(p);mn=min(mn,d/(px*s/D));if(d<.0012){hit=true;break;}s+=d*.92;if(s>near+4.5)break;}
+ if(!hit)return vec4(0.,0.,0.,0.);
+ float y=p.y-L;vec3 n,col;
+ if(y<0.&&length(p.xz)<1.004){
+  n=vec3(p.xz/length(p.xz),0.).xzy;
+  float z=max(dot(n,-rd),0.),lx=n.x; // z: how much this spot faces us
+  float ph=atan(p.x,p.z);
+  float u=fract(p.y*.30+ph*.318+T)*4.,w=1.2*px+px*1.3/max(z,.12);
+  float r1=smoothstep(0.,w,u)*(1.-smoothstep(1.05-w,1.05,u)),nv=smoothstep(2.-w,2.,u)*(1.-smoothstep(3.05-w,3.05,u));
+  vec3 b=mix(mix(vec3(.985,.975,.965),vec3(.80,.045,.08),r1),NAVY,nv);
+  b*=.26+.80*pow(max(dot(n,normalize(vec3(.26+M.x*.5,0.,.96))),0.),1.05);
+  b*=mix(.40,1.,smoothstep(0.,.45,-y));
+  b*=1.-.72*smoothstep(.90,.975,abs(lx));
+  vec3 m=reflect(rd,n);
+  b=mix(b,env(vec3(m.x,.12,m.z))*.8,clamp(.04+.4*pow(1.-z,2.6),0.,1.));
+  float g=-lx+M.x*.6;
+  b+=vec3(.46*bx(g,-.66,-.49,.012)*smoothstep(.12,.37,-y)+.12*bx(g,-.45,-.425,.008)+.2*bx(g,.72,.78,.012));
+  col=b;
+ }else{
+  vec2 e=vec2(.0015,-.0015);
+  n=normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));
+  vec3 m=reflect(rd,n);
+  m=vec3(m.x,m.y*cp+m.z*sp,-m.y*sp+m.z*cp);n=vec3(n.x,n.y*cp+n.z*sp,-n.y*sp+n.z*cp);
+  m=vec3(m.x*ca-m.y*sa,m.x*sa+m.y*ca,m.z);n=vec3(n.x*ca-n.y*sa,n.x*sa+n.y*ca,n.z);
+  float ao=clamp(map(p+vec3(p.x,0.,p.z)*.12+vec3(0.,.02,0.))/.1,0.,1.);
+  col=env(m)*(.62+.42*max(n.z,0.))*(.45+.55*ao);
+  col+=pow(max(dot(n,normalize(vec3(.45+M.x*.4,.55,.7))),0.),60.)*.7;
+ }
+ return vec4(min(col,1.),1.);
+}
+// outline used for the wall shadow
+float prof(float v){float t=v-L;if(t<0.)return 1.;if(t<.62)return 1.12;if(t<1.42){float d=(t-.56)/.86;return max(.16,sqrt(max(1.-d*d,0.)));}if(t<1.54)return .2;if(t<2.){float d=(t-1.76)/.24;return .24*sqrt(max(1.-d*d,0.));}return 0.;}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x,S.y-gl_FragCoord.y)-C;p.y=-p.y;
+ float ca=cos(A),sa=sin(A),px=1./R,cp=cos(P),sp=sin(P);
+ vec2 q=vec2(p.x*ca+p.y*sa,-p.x*sa+p.y*ca)*px;
+ if(abs(q.x)>3.4){o=vec4(0.);return;}
+ vec2 sq=q-vec2(O.x*ca+O.y*sa,-O.x*sa+O.y*ca);
+ float sv=sq.y/(cp-sq.y*sp/D),k=1.+sv*sp/D,hv=q.y/(cp-q.y*sp/D),hk=1.+hv*sp/D;
+ float sh=0.,hug=0.;
+ for(int i=-4;i<=4;i++){float d=float(i)*.075,a=prof(sv+d),b=prof(hv+d*.6);
+  sh+=a>0.?1.-smoothstep(a-.42,a+.34,abs(sq.x*k)):0.;hug+=b>0.?1.-smoothstep(b-.05,b+.17,abs(q.x*hk)):0.;}
+ sh=max(sh*.046,hug*.05);
+ vec4 c=vec4(0.);
+ float edge=abs(abs(q.x*hk)-1.);
+ if(abs(q.x*hk)<1.5&&hv<L+2.4){
+  if(Q>.5&&(hv>L-.5||edge<px*3.+.02)){for(int i=0;i<2;i++)for(int j=0;j<2;j++)c+=surf(q+(vec2(i,j)-.5)*.5*px+vec2(float(j)-.5,.5-float(i))*.2*px,px*.6,ca,sa);c*=.25;}
+  else c=surf(q,px,ca,sa);}
+ sh*=1.-c.a;o=vec4(c.rgb+vec3(.17,0.,.02)*sh,c.a+sh);
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),hero=$('.hero'),cv=$('#pole'),btn=$('#pause'),root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let running=false,plain;
+let gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});
+let U={},geo,spin=.12,vel=0,last=0,on=true,seen=true,start=0,lastY=scrollY;
+if(gl){
+ const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+ const pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}`));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,$('#fs').textContent.trim()));
+ gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);for(const n of ['C','S','A','R','L','T','O','M','P','Q'])U[n]=gl.getUniformLocation(pr,n)}else gl=null;
+}
+const name=$('h1');
+let sharp=1,slow=0,count=0; // drops the pole's sharpness a step if a device can't keep up
+const PITCH=-.36,glass=y=>y/(Math.cos(PITCH)-y*Math.sin(PITCH)/9)-2.05;
+// place the pole from where the lettering actually sits
+function place(){
+ name.style.transform='';hero.classList.add('set');
+ const H=hero.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,innerWidth>1000?1.5:2)*sharp,W=H.width,h=H.height;
+ cv.width=W*dpr;cv.height=h*dpr;
+ const lines=[...document.querySelectorAll('h1 span')].map(e=>{const r=e.getBoundingClientRect();return{r:r.right-H.left,m:(r.top+r.bottom)/2-H.top}});
+ const f=parseFloat(getComputedStyle($('h1')).fontSize),g=$('.gap').getBoundingClientRect();
+ let c;
+ if(g.height){ // phone and tablet: standing on the right, chrome just under the name
+  const top=lines[2].m+f*.30,room=h-top,R=Math.min(W*.222,room*.185),a=.27,y=top+room*.72,xt=Math.min(W*.60,W-R*2);
+  c={x:xt+(y-top)*Math.tan(a),y,a,R,L:glass((y-top)/Math.cos(a)/R)};
+ }else{
+  const [m,s,b]=lines,R=Math.max(f*.47,Math.min((W-b.r)*.3,f*.68)),a=Math.min(Math.atan2(b.r-m.r,b.m-m.m)*.86,.6);
+  let x=s.r+R/Math.cos(a)-f*.03;
+  x=Math.min(x,W-R*.9);
+  c={x,y:s.m,a,R,L:glass((s.m-40)/Math.cos(a)/R)};
+ }
+ const n=name.getBoundingClientRect();
+ // where the middle of the chrome dome sits, so the opening can start right on it
+ const v=c.L+.95,q=v*Math.cos(PITCH)*9/(9+v*Math.sin(PITCH))*c.R;
+ geo={...c,dpr:cv.width/W,W,h,hx:n.left-H.left,hy:n.top-H.top,ox:n.width*.4,oy:n.height*.5,fx:c.x-Math.sin(c.a)*q,fy:c.y-Math.cos(c.a)*q,z0:Math.log(Math.max(W,h)/c.R*.62)};
+ if(!gl){
+  if(!plain){plain=document.createElement('div');plain.id='plain';plain.innerHTML='<i></i>';plain.className=still?'stop':'';hero.append(plain);cv.hidden=true}
+  const top=(c.L+1.2)*c.R;
+  Object.assign(plain.style,{width:2*c.R+'px',height:top+Math.hypot(W,h)+'px',left:c.x+Math.sin(c.a)*-top-c.R+'px',top:c.y-Math.cos(c.a)*top+'px',transform:`rotate(${-c.a}rad)`});
+ }
+ draw();
+}
+// the opening: hold on the chrome, pull the camera back, land still moving, then ring out like a stiff spring
+// gives: zoom (log), pole recoil along its length, lean, shove on the lettering (px)
+const HOLD=.22,PULL=1.05,W0=15,Z=.2,W1=W0*Math.sqrt(1-Z*Z);
+function opening(t,z0){
+ t-=HOLD;if(t<=0)return[z0,0,0,0];
+ if(t<PULL){const u=t/PULL,a=u*u,b=a*u;return[(2*b-3*a+1)*z0-(b-a)*1.15*PULL,0,0,0]}
+ const q=t-PULL;if(q>2.2)return[0,0,0,0];
+ const e=Math.exp(-Z*W0*q);
+ return[-1.15/W1*e*Math.sin(W1*q),-5/W1*e*Math.sin(W1*q),.026*Math.exp(-3.4*q)*Math.sin(11*q),7*Math.exp(-7*q)*Math.sin(17*q)];
+}
+// where the visitor is pointing, -1 to 1, followed with a little lag
+const look={x:0,y:0},aim={x:0,y:0};
+hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();aim.x=(e.clientX-b.left)/b.width*2-1;aim.y=(e.clientY-b.top)/b.height*2-1},{passive:true});
+for(const n of ['pointerleave','pointercancel'])hero.addEventListener(n,()=>{aim.x=aim.y=0});
+function draw(t=performance.now()){
+ if(!gl||!geo)return;
+ const m=start&&!(still&&!running)?opening((t-start)/1000,geo.z0):[0,0,0,0],sway=start&&!still?Math.sin((t-start)*.0008):0;
+ const g=geo,zm=Math.exp(m[0]),k=Math.max(0,Math.min(1,m[0]/g.z0)),FX=g.fx+(g.W/2-g.fx)*k,FY=g.fy+(g.h/2-g.fy)*k,d=g.dpr;
+ const an=g.a+m[2]+look.x*.03,pitch=PITCH+m[2]*2.4+look.y*.16+sway*.06,off=m[1]*g.R;
+ const x=FX+(g.x+Math.sin(g.a)*off-g.fx)*zm,y=FY+(g.y+Math.cos(g.a)*off-g.fy)*zm,push=m[3];
+ name.style.transform=start?`translate(${(FX+(g.hx-g.fx)*zm-g.hx).toFixed(2)}px,${(FY+(g.hy-g.fy)*zm-g.hy).toFixed(2)}px) scale(${zm.toFixed(4)}) translate(${g.ox}px,${g.oy}px) perspective(1100px) translate(${(-Math.sin(g.a)*push-look.x*7).toFixed(2)}px,${(-Math.cos(g.a)*push*.6-look.y*5).toFixed(2)}px) rotateY(${(look.x*3.2-push*.12).toFixed(3)}deg) rotateX(${(-look.y*2.6).toFixed(3)}deg) translate(${-g.ox}px,${-g.oy}px)`:'';
+ gl.viewport(0,0,cv.width,cv.height);
+ gl.uniform2f(U.C,x*d,y*d);gl.uniform2f(U.S,cv.width,cv.height);
+ gl.uniform1f(U.A,an);gl.uniform1f(U.P,pitch);gl.uniform2f(U.M,look.x*.16+sway*.04,look.y*.12);gl.uniform2f(U.O,-.60,-.48);gl.uniform1f(U.R,g.R*zm*d);gl.uniform1f(U.Q,zm>1.06?0:1);gl.uniform1f(U.L,geo.L);gl.uniform1f(U.T,-spin);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function loop(t){
+ const raw=t-last,dt=Math.min(.05,raw/1000);last=t;
+ if(on&&seen&&!document.hidden&&raw<400&&t-start>1600){slow+=raw;if(++count===24){if(slow/24>27&&sharp>.5){sharp*=.78;place()}slow=count=0}}
+ for(const k of ['x','y'])look[k]+=(aim[k]-look[k])*(1-Math.exp(-dt*6));
+ const y=scrollY;vel+=((y-lastY)*.004-vel)*.12;lastY=y;
+ const intro=start?Math.max(0,1-(t-start)/2100):0;
+ if(on)spin+=dt*(.11+intro*.9+Math.abs(vel)*6);
+ if(seen&&!document.hidden&&(on||t-start<2000))draw(t);
+ requestAnimationFrame(loop);
+}
+function label(){btn.setAttribute('aria-pressed',!on);btn.setAttribute('aria-label',on?'Pause the barber pole':'Play the animation');plain?.classList.toggle('stop',!on);root.classList.toggle('halt',!on)}
+// plays the opening from the start; also runs again when the pole or background is tapped
+function play(){
+ root.classList.add('play','move','reset');root.classList.remove('in');void hero.offsetWidth;root.classList.remove('reset');
+ btn.classList.remove('big');on=true;label();start=performance.now();draw(start);
+ requestAnimationFrame(()=>root.classList.add('in'));
+ if(!running){running=true;requestAnimationFrame(t=>{last=t;loop(t)})}
+}
+btn.onclick=()=>{if(!running)return play();on=!on;label()};
+hero.addEventListener('click',e=>{if(!e.target.closest('a,button')&&!String(getSelection()))play()});
+let ready=false,begun=false;
+function begin(){
+ if(!ready||begun||!seen||document.hidden)return;begun=true;place();{let w=0,h=0;new ResizeObserver(()=>{const b=hero.getBoundingClientRect();if(Math.abs(b.width-w)>1||Math.abs(b.height-h)>1){w=b.width;h=b.height;place()}}).observe(hero)}
+ if(still){on=false;btn.classList.add('big');label();root.classList.add('in');draw()}else play();
+}
+// wait until the page is really on screen, so the opening isn't missed
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;begin()}).observe(hero);
+document.addEventListener('visibilitychange',begin);
+const fonts=()=>{ready=true;begin()};
+Promise.all([document.fonts.load('80px Ultra'),document.fonts.load('17px Hanken')]).then(fonts,fonts);setTimeout(fonts,2000);
+// booking bar shows once the opening screen is gone
+const bar=$('.bar');new IntersectionObserver(e=>{const show=!e[e.length-1].isIntersecting;bar.classList.toggle('on',show);bar.inert=!show},{rootMargin:'-72px 0px 0px'}).observe(hero);
+const all=q=>[...document.querySelectorAll(q)];
+for(const q of ['.list','.know','tbody','address','.rev'])all(q).forEach(b=>[...b.querySelectorAll('li,p,tr,a,figure:not(.lead)')].forEach((e,n)=>e.style.setProperty('--n',n)));
+// each piece moves once, when it comes into view
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('shown');io.unobserve(e.target);if(e.target.matches('.score'))tally(e.target.querySelector('strong'))}}),{rootMargin:'0px 0px -12% 0px',threshold:.05});
+all('[data-in]').forEach(e=>io.observe(e));
+const st=$('.street');new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting){st.classList.add('seen');o.disconnect()}},{rootMargin:'0px 0px -38% 0px'}).observe(st);
+const moving=()=>root.classList.contains('move');
+function tally(el){if(!moving())return;const t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1300));el.textContent=(4.8*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})(t0)}
+// the big review lights up word by word as you scroll it
+const quote=$('.lead blockquote');quote.innerHTML=quote.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=all('.lead .w'),people=all('.names li'),touch=matchMedia('(hover:none)').matches,bands=all('.band i');
+let lit=0,prev=scrollY,speed=0,busy=false;
+function onScroll(){
+ busy=false;const H=innerHeight,q=quote.getBoundingClientRect();
+ if(q.top<H&&lit<words.length){const n=Math.ceil(words.length*Math.max(0,Math.min(1,(H*.86-q.top)/(H*.34+q.height*.55))));for(;lit<n;lit++)words[lit].classList.add('lit')}
+ // no mouse on a phone or tablet, so the name in the middle of the screen lights up instead
+ if(touch&&moving())for(const li of people){const b=li.getBoundingClientRect(),m=H*.5;li.classList.toggle('on',b.top<=m&&b.bottom>m)}
+}
+addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener('resize',onScroll);onScroll();
+// stripes run faster while the page is moving, like the pole
+if(bands.length)setInterval(()=>{const y=scrollY,v=Math.abs(y-prev);prev=y;const n=Math.max(v*.03,speed*.8);if(Math.abs(n-speed)>.02){speed=n;for(const b of bands)b.getAnimations?.().forEach(a=>a.updatePlaybackRate(1+Math.min(5,speed)))}},100);
+// the clocks in the windows show the real time in Richmond
+function clock(){const [h,m]=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'numeric',hour12:false,timeZone:'America/New_York'}).format().split(':').map(Number);all('.hh').forEach(e=>e.style.transform=`rotate(${h%12*30+m/2}deg)`);all('.mm').forEach(e=>e.style.transform=`rotate(${m*6}deg)`)}
+clock();setInterval(clock,20000);window.pageReady=true;
+const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'America/New_York'}).format());
+document.querySelectorAll('tr[data-d]').forEach(t=>t.classList.toggle('now',t.dataset.d.split(' ').includes(String(day))));
+}
+</script>
+</body>
+</html>
